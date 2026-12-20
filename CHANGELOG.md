@@ -1,5 +1,29 @@
 # AES Desktop Changelog
 
+## [14.1.1](https://github.com/raffworks/aes-releases/releases/tag/v14.1.1) · 20 December 2026
+
+- Choose any saved account in Diagnostics without changing the sender in Send Emails. Check Google and Check SMTP send no messages.
+- Mailbox reuses the App Password saved in Settings for supported Gmail and Yahoo accounts. For an account added with Connect Google, select it in Mailbox and choose Connect Mailbox to save a separate Gmail App Password once.
+- The Google sign-in page tries to close automatically. If your browser keeps it open, you can close it manually.
+- [Windows x64, unsigned](https://github.com/raffworks/aes-releases/releases/download/v14.1.1/AutomatedEmailSender.exe) · [SHA-256](https://github.com/raffworks/aes-releases/releases/download/v14.1.1/SHA256SUMS.txt) `c76e7480ad58bca4801693dbc30cc805f77d79c350a54986a4daaabe5796c159`
+
+## [14.1.0](https://github.com/raffworks/aes-releases/releases/tag/v14.1.0) · 20 December 2026
+
+- Connect Google authorizes sending email and attachments through the Gmail API without an App Password. Reading mail requires a separate connection.
+- The Log shows **Provider accepted** for Gmail and SMTP submissions. A message can still bounce after acceptance.
+
+## [14.0.1](https://github.com/raffworks/aes-releases/releases/tag/v14.0.1) · 28 November 2026
+
+- Dry run opens Batch activity. Batches support project titles, skipped rows identify missing recipients, and retry and resume actions follow the batch state.
+
+## [14.0.0](https://github.com/raffworks/aes-releases/releases/tag/v14.0.0) · 27 November 2026
+
+- Updated the workspace for composing emails, reviewing batches and managing senders. Settings prompts before leaving unsaved changes.
+
+## [13.1.5](https://github.com/raffworks/aes-releases/releases/tag/v13.1.5) · 26 November 2026
+
+- Added Mailbox to AES Desktop for Windows x64.
+
 ## v13.0.1 — SMTP Timeout Reliability (17 November 2026)
 
 - Increased desktop SMTP socket timeout from 30 to 60 seconds to tolerate slower connections.
