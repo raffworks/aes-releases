@@ -1,0 +1,28 @@
+name: Publish AES Desktop 14.1.0
+on:
+  push:
+    branches: [codex/release-14.1.0]
+    paths: [.github/workflows/release-1410.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish Windows release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "ee9bdf03ff2bf3ec11990df66520c0a27295e5a9d65727946194d544bdd83e3b  AutomatedEmailSender.exe" > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          test "$(gh api repos/raffworks/aes-releases/releases/latest --jq .tag_name)" = v14.0.1
+          gh release create v14.1.0 AutomatedEmailSender.exe SHA256SUMS.txt --target main --latest --title "AES Desktop 14.1.0" --notes "Connect Gmail in Settings > Connect Google, authorize sending in your browser, then click Save settings. Choose the connected address in Send Emails to send messages and attachments using the Gmail API. No Google app password is required for this method.
+
+          Google authorization covers sending only. Mailbox uses separately configured accounts. Existing SMTP senders remain supported. The Log now shows Provider accepted for both sending methods.
+
+          Windows x64. Keep your existing license and settings. Verify the download against SHA256SUMS.txt."
