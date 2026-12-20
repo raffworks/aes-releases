@@ -1,0 +1,28 @@
+name: Publish AES Desktop 14.1.1
+on:
+  push:
+    branches: [codex/release-14.1.1]
+    paths: [.github/workflows/release-1411.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish Windows release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "c76e7480ad58bca4801693dbc30cc805f77d79c350a54986a4daaabe5796c159  AutomatedEmailSender.exe" > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          test "$(gh api repos/raffworks/aes-releases/releases/latest --jq .tag_name)" = v14.1.0
+          gh release create v14.1.1 AutomatedEmailSender.exe SHA256SUMS.txt --target main --latest --title "AES Desktop 14.1.1" --notes "Choose a saved account in Diagnostics without changing your sender. Google sign-in now tries to close its browser tab automatically.
+
+          Mailbox reuses the App Password saved in Settings for supported Gmail and Yahoo accounts. Connect Google still authorizes sending only. To read Gmail for a Google-connected account, select it in Mailbox and connect once with a Google App Password. Existing separate Mailbox passwords for Google senders remain supported.
+
+          Windows x64. Verify the download against SHA256SUMS.txt."
