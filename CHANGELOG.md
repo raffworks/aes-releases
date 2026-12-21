@@ -1,5 +1,13 @@
 # AES Desktop Changelog
 
+## [15.0.0 Aero](https://github.com/raffworks/aes-releases/releases/tag/v15.0.0) · 21 December 2026
+
+- Collapse the sidebar to icons, switch themes and see colour-coded diagnostic results.
+- Review duplicate recipients and attachment matches before sending. Resume interrupted batches from Log after checking uncertain rows in Sent.
+- Mailbox waits for Open Gmail when using Google Connect. Gmail and Yahoo App Password accounts can read messages in AES.
+- Finish v14 jobs and close the Aero beta before updating. Windows x64 requires Microsoft Edge WebView2. New Google authorizations require a separate approved configuration from RaffWorks.
+- [Windows x64, unsigned](https://github.com/raffworks/aes-releases/releases/download/v15.0.0/AutomatedEmailSender.exe) · [SHA-256](https://github.com/raffworks/aes-releases/releases/download/v15.0.0/SHA256SUMS.txt) 7c190fc85e35b8351782be91d8f0073191f169261909da955aff50fd5bc51495
+
 ## [14.1.1](https://github.com/raffworks/aes-releases/releases/tag/v14.1.1) · 20 December 2026
 
 - Choose any saved account in Diagnostics without changing the sender in Send Emails. Check Google and Check SMTP send no messages.
