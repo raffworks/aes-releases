@@ -1,0 +1,30 @@
+name: Publish AES Desktop 15.0.0
+on:
+  push:
+    branches: [codex/release-15.0.0]
+    paths: [.github/workflows/release-1500.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish Windows release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "7c190fc85e35b8351782be91d8f0073191f169261909da955aff50fd5bc51495  AutomatedEmailSender.exe" > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          test "$(gh api repos/raffworks/aes-releases/releases/latest --jq .tag_name)" = v14.1.1
+          gh release create v15.0.0 AutomatedEmailSender.exe SHA256SUMS.txt --target main --latest --title "AES Desktop 15.0.0 Aero" --notes "AES 15 introduces a collapsible sidebar, compact theme switch, colour-coded diagnostics, attachment checks and interrupted batch recovery.
+
+          Finish any pending sends and close other AES versions before upgrading. Windows x64 requires Microsoft Edge WebView2. AES 15 uses a separate profile and reuses the Aero beta profile if present. Pending v14 jobs do not transfer.
+
+          For Google Connect, select Open Gmail in Mailbox to launch your browser. New Google authorizations require the separately supplied desktop configuration from RaffWorks. Supported Gmail and Yahoo App Password accounts can read messages inside AES.
+
+          This executable is unsigned. Verify it against SHA256SUMS.txt."
