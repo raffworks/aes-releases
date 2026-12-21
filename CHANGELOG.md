@@ -1,5 +1,11 @@
 # AES Desktop Changelog
 
+## [15.0.1 Aero](https://github.com/raffworks/aes-releases/releases/tag/v15.0.1) · 21 December 2026
+
+- Restores Connect Google on new installations without an extra configuration file. Choose Settings → Connect Google, select an account and approve sending.
+- From 15.0.0, select About → Check for updates → Download and verify. Close AES and open the verified EXE. From 14.1.1, finish pending jobs and select Update Now.
+- [Windows x64, unsigned](https://github.com/raffworks/aes-releases/releases/download/v15.0.1/AutomatedEmailSender.exe) · [SHA-256](https://github.com/raffworks/aes-releases/releases/download/v15.0.1/SHA256SUMS.txt) 3df816a7b0a07b1bf50f2db4e2c42680b704a4bec14ea1fc38762197bb4986b3
+
 ## [15.0.0 Aero](https://github.com/raffworks/aes-releases/releases/tag/v15.0.0) · 21 December 2026
 
 - Collapse the sidebar to icons, switch themes and see colour-coded diagnostic results.
