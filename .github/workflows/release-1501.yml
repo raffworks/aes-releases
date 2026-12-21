@@ -1,0 +1,28 @@
+name: Publish AES Desktop 15.0.1
+on:
+  push:
+    branches: [codex/release-15.0.1]
+    paths: [.github/workflows/release-1501.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish Windows release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "3df816a7b0a07b1bf50f2db4e2c42680b704a4bec14ea1fc38762197bb4986b3  AutomatedEmailSender.exe" > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          test "$(gh api repos/raffworks/aes-releases/releases/latest --jq .tag_name)" = v15.0.0
+          gh release create v15.0.1 AutomatedEmailSender.exe SHA256SUMS.txt --target main --latest --title "AES Desktop 15.0.1 Aero" --notes "Google Connect works on a clean installation without a separate configuration file. In Settings choose Connect Google, select your account and approve sending in the browser. Mailbox still waits for Open Gmail.
+
+          From 15.0.0, use About → Check for updates → Download and verify, then close AES and open the verified file. From 14.1.1, finish pending jobs and select Update Now.
+
+          Windows x64 requires Microsoft Edge WebView2. This executable is unsigned. Verify against SHA256SUMS.txt."
