@@ -1,5 +1,12 @@
 # AES Desktop Changelog
 
+## [15.0.2 Aero](https://github.com/raffworks/aes-releases/releases/tag/v15.0.2) · 21 December 2026
+
+- Update Now backs up the current app and data, verifies the download and restarts AES in place. If startup fails, the updater attempts to restore the previous version.
+- Later keeps the sidebar reminder visible even when collapsed. After batch waits for active delivery to finish.
+- From 15.0.0 or 15.0.1 choose About → Check for updates → Download and verify. Close AES and open the verified file once.
+- [Windows x64, unsigned](https://github.com/raffworks/aes-releases/releases/download/v15.0.2/AutomatedEmailSender.exe) · [SHA-256](https://github.com/raffworks/aes-releases/releases/download/v15.0.2/SHA256SUMS.txt) 32d27cdb42dfcba70acb61132f3d8400ebaac89c3049f0459fe235749d161649
+
 ## [15.0.1 Aero](https://github.com/raffworks/aes-releases/releases/tag/v15.0.1) · 21 December 2026
 
 - Restores Connect Google on new installations without an extra configuration file. Choose Settings → Connect Google, select an account and approve sending.
