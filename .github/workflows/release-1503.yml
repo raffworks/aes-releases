@@ -1,0 +1,36 @@
+name: Publish AES Desktop 15.0.3
+on:
+  push:
+    branches: [codex/release-15.0.3]
+    paths: [.github/workflows/release-1503.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish Windows release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "bdf9ffaa800fc2b68706b504e65ad0dfb8aa0614e3b8b86ccdc805ab89980513  AutomatedEmailSender.exe" > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          test "$(stat -c %s AutomatedEmailSender.exe)" = 26049917
+          test "$(gh api repos/raffworks/aes-releases/releases/latest --jq .tag_name)" = v15.0.2
+          gh release create v15.0.3 AutomatedEmailSender.exe SHA256SUMS.txt --target "$GITHUB_SHA" --latest --title "AES Desktop 15.0.3 Aero" --notes "AES now keeps reviewed senders and Dry run choices together, handles zero-padded Excel references and checks for repeat deliveries even when the spreadsheet name changes. This release also improves Mailbox switching, interrupted batch recovery and large batch performance.
+
+          Diagnostics checks Gmail send permission. If access has expired or was declined, choose Settings → Connect Google and allow sending on your behalf. AES retries update checks after a connection failure.
+
+          Finish pending work and back up your data. From 15.0.2, use Update Now or About → Check for updates. From 15.0.0 or 15.0.1, download and verify, then close AES and open the verified file once. Resume interrupted 15.0.3 batches with this release or newer.
+
+          Windows x64 requires Microsoft Edge WebView2 and a writable folder for in-place updates. The executable is unsigned. Verify it against SHA256SUMS.txt."
+          test "$(gh api repos/raffworks/aes-releases/releases/latest --jq .tag_name)" = v15.0.3
+          gh release download v15.0.3 --dir verify --pattern AutomatedEmailSender.exe --pattern SHA256SUMS.txt
+          cd verify
+          sha256sum -c SHA256SUMS.txt
+          cmp ../AutomatedEmailSender.exe AutomatedEmailSender.exe
