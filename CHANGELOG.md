@@ -1,5 +1,14 @@
 # AES Desktop Changelog
 
+## [15.0.3 Aero](https://github.com/raffworks/aes-releases/releases/tag/v15.0.3) · 23 December 2026
+
+- The confirmed sender and Dry run decisions stay attached to the reviewed batch. If files change, check the new selections before sending.
+- Excel matching respects simple leading-zero identifiers on the first worksheet. AES checks for duplicate deliveries across renamed workbooks.
+- Mailbox switches no longer change the sending account. Large batches, reports, draft recovery, backups and interrupted jobs have been improved.
+- Diagnostics checks Gmail send access. If Google needs renewed permission, use Settings → Connect Google and allow sending. The update notification retries after network interruptions and waits for open dialogs.
+- Finish or cancel pending jobs before installing. From 15.0.2, choose Update Now or About → Check for updates. From 15.0.0 and 15.0.1, close AES and open the verified file once. Resume interrupted 15.0.3 jobs with this release or newer.
+- [Windows x64, unsigned](https://github.com/raffworks/aes-releases/releases/download/v15.0.3/AutomatedEmailSender.exe) · [SHA-256](https://github.com/raffworks/aes-releases/releases/download/v15.0.3/SHA256SUMS.txt) bdf9ffaa800fc2b68706b504e65ad0dfb8aa0614e3b8b86ccdc805ab89980513
+
 ## [15.0.2 Aero](https://github.com/raffworks/aes-releases/releases/tag/v15.0.2) · 21 December 2026
 
 - Update Now backs up the current app and data, verifies the download and restarts AES in place. If startup fails, the updater attempts to restore the previous version.
